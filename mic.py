@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
+from sklearn.model_ import train_test_split
 from sklearn.metrics import mean_absolute_error
 
 # STEP 1: Load crop dataset
