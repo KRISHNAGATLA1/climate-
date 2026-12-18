@@ -6,7 +6,7 @@ from sklearn.metrics import mean_absolute_error
 
 # ---------------- FILE SETTINGS ----------------
 INPUT_FILE = "climate2.csv"       # Can also be an .xlsx file
-OUTPUT_FILE = "crop_monitoring_results.xlsx"
+OUTPUT_FILE = "crop_monitoring_results.csv"
 EXCEL_SHEET_NAME = 0                 # First sheet when input is .xlsx
 
 INPUT_COLUMNS = [
@@ -208,14 +208,10 @@ def main():
             "None - recommendations only",
         ]
     })
-
-    with pd.ExcelWriter(OUTPUT_FILE, engine="openpyxl") as writer:
-        results.to_excel(writer, sheet_name="Monitoring_Results", index=False)
-        summary.to_excel(writer, sheet_name="Model_Summary", index=False)
-
+    results.to_csv(OUTPUT_FILE,index=False)
     print("\nCrop monitoring completed.")
     print(f"Processed readings: {len(results)}")
-    print(f"Excel results saved to: {OUTPUT_FILE}")
+    print(f"CSV results saved to: {OUTPUT_FILE}")
     print("\nFirst five recommendations:")
     display_columns = [
         "time",
